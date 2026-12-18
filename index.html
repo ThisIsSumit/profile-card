@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumit's profile card</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("profile-theme"); } catch {}
+      const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : system;
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <div class="scene">
+      <svg id="svg" viewBox="0 0 960 380" role="img" aria-label="A red bus on a hill road, with a signpost for each project">
+<g id="stars" fill="var(--scene-snow)"></g>
+<circle id="sun" class="orb" cx="130" cy="80" r="38" fill="var(--scene-sun)"/>
+<g id="moon" class="orb"><circle cx="130" cy="80" r="32" fill="var(--scene-moon)"/><circle cx="120" cy="72" r="6" fill="var(--scene-crater)"/><circle cx="140" cy="90" r="8" fill="var(--scene-crater)"/></g>
+<path style="fill:var(--far)" d="M-400 260 L-200 150 L0 235 L130 130 L235 205 L390 70 L520 190 L610 120 L735 205 L850 95 L1000 210 L1400 130 V380 H-400Z"/>
+<path fill="var(--scene-snow)" d="M390 70 L436 113 L412 107 L396 123 L376 103 L345 109Z M850 95 L892 127 L868 123 L852 137 L834 119 L812 131Z M130 130 L157 149 L132 157 L106 153Z"/>
+<path style="fill:var(--mid)" d="M-400 300 C-200 190 -60 270 60 225 S 260 190 380 235 S 560 150 700 185 S 900 190 1400 150 V380 H-400Z"/>
+<path id="ground" style="fill:var(--near)"/><g id="trees"></g><g id="houses"></g>
+<path id="road" fill="none" style="stroke:var(--road)" stroke-width="13" d="M-400 330 C-200 350 -60 318 80 306 S 300 338 420 300 S 570 232 670 246 S 800 300 900 262 S 1160 220 1400 250"/>
+<g id="signs"></g>
+<g id="bus"><g id="face"><polygon class="beam" points="40,-18 130,-34 130,4 40,-10" fill="var(--scene-beam)" opacity=".5"/>
+<rect x="-40" y="-44" width="80" height="36" rx="7" fill="var(--scene-bus)"/><rect x="-40" y="-21" width="80" height="5" fill="var(--scene-stripe)"/>
+<g style="fill:var(--pane)"><rect x="-33" y="-38" width="14" height="12" rx="2"/><rect x="-15" y="-38" width="14" height="12" rx="2"/><rect x="3" y="-38" width="14" height="12" rx="2"/><rect x="22" y="-38" width="15" height="14" rx="2"/></g>
+<rect x="-28" y="-49" width="36" height="5" rx="2" fill="var(--scene-bus-roof)"/>
+<g fill="var(--scene-wheel)"><circle cx="-22" cy="-8" r="8"/><circle cx="22" cy="-8" r="8"/></g><g fill="var(--scene-hub)"><circle cx="-22" cy="-8" r="3"/><circle cx="22" cy="-8" r="3"/></g></g></g>
+</svg>
+      <button id="theme" type="button">Dark mode</button>
+    </div>
+    <div class="info">
+      <section aria-labelledby="profile-name">
+        <h1 id="profile-name">Sumit Kumar</h1>
+        <p class="role">Full-stack developer</p>
+        <ul class="skills" aria-label="Skills">
+          <li>React and Next.js</li>
+          <li>Node.js and REST APIs</li>
+          <li>Java and Spring Boot</li>
+        </ul>
+        <a class="gh" href="https://thisissumit.github.io/sumit-portfolio" target="_blank" rel="noopener">Portfolio</a>
+        <a class="gh" href="https://github.com/ThisIsSumit" target="_blank" rel="noopener">GitHub</a>
+        <a class="gh" href="https://www.linkedin.com/in/sumit-kumar-a6a69825a" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="mail" href="mailto:sumitkumar453827@gmail.com">sumitkumar453827@gmail.com</a>
+      </section>
+      <section>
+        <fieldset>
+          <legend>What do you need built?</legend>
+          <div class="needs" id="needs"></div>
+        </fieldset>
+        <div id="out" aria-live="polite" aria-atomic="true"></div>
+        <noscript>Enable JavaScript to explore projects.</noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
